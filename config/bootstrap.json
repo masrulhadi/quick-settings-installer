@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "note": "Optional system packages for a fresh Ubuntu 26.04 + GNOME Shell 50.1 install. Installed only by ./system/install-deps.sh which uses sudo; the user-level ./install.sh never calls sudo. All of these ship in a standard Ubuntu Desktop install except possibly fonts-noto-core.",
+  "apt_packages": [
+    {"name": "gnome-shell-extension-manager", "reason": "GNOME Shell 50.1 desktop dependency check; also reference utility"},
+    {"name": "yaru-theme-gtk", "reason": "provides Yaru-sage-dark / Yaru-dark GTK+WM themes used by the dconf profile"},
+    {"name": "yaru-theme-icon", "reason": "provides the default Yaru cursor theme"},
+    {"name": "fonts-noto-core", "reason": "Noto Sans font referenced by the Control Center stylesheet"}
+  ]
+}

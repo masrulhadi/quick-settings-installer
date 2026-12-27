@@ -1,0 +1,7 @@
+{
+  "uuid": "macos-control-center@local",
+  "name": "macOS Control Center",
+  "description": "Recreates the macOS Control Center layout for GNOME Quick Settings using native shell controls.",
+  "shell-version": ["50"],
+  "version": 1
+}

@@ -1,0 +1,10 @@
+# Catatan lokal / hasil tes
+*.log
+__pycache__/
+*.pyc
+.DS_Store
+
+# Arsip unduhan / hasil ekstraksi sementara (tidak boleh masuk repo)
+*.zip
+*.tar.gz
+*.part

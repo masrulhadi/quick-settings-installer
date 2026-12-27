@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "note": "dconf keys for the macOS-style Quick Settings look. Applied by install.sh on top of the current session; no personal keys (favorite-apps, wallpaper picture, keybindings) are written.",
+  "keys": [
+    {
+      "path": "/org/gnome/shell/enabled-extensions",
+      "kind": "string-array-append",
+      "value": [
+        "user-theme@gnome-shell-extensions.gcampax.github.com",
+        "blur-my-shell@aunetx",
+        "macos-control-center@local"
+      ]
+    },
+    {
+      "path": "/org/gnome/desktop/interface/color-scheme",
+      "value": "'prefer-dark'"
+    },
+    {
+      "path": "/org/gnome/desktop/interface/accent-color",
+      "value": "'slate'"
+    },
+    {
+      "path": "/org/gnome/desktop/interface/gtk-theme",
+      "value": "'Yaru-sage-dark'"
+    },
+    {
+      "path": "/org/gnome/desktop/wm/preferences/theme",
+      "value": "'Yaru-dark'"
+    },
+    {
+      "path": "/org/gnome/shell/extensions/user-theme/name",
+      "value": "'MacQS'"
+    },
+    {
+      "path": "/org/gnome/shell/extensions/blur-my-shell/popup/override-corner-radii",
+      "value": "false"
+    },
+    {
+      "path": "/org/gnome/shell/extensions/blur-my-shell/popup/quick-settings-corner-radius",
+      "value": "26"
+    },
+    {
+      "path": "/org/gnome/shell/extensions/blur-my-shell/popup/screenshot-corner-radius",
+      "value": "36"
+    },
+    {
+      "path": "/org/gnome/shell/extensions/blur-my-shell/popup/style-popup",
+      "value": "2"
+    }
+  ]
+}

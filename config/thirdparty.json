@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "note": "Third-party archives are downloaded from pinned release URLs, verified by SHA-256, extracted into a private staging directory, then installed under ~/.local/share/gnome-shell/extensions. Nothing is vendored into this repository.",
+  "artifacts": [
+    {
+      "id": "blur-my-shell",
+      "pin": "EGO release 80 (pk 80151), upstream tag v80",
+      "url": "https://extensions.gnome.org/download-extension/blur-my-shell%40aunetx.shell-extension.zip?version_tag=80151",
+      "cache_name": "blur-my-shell-v80.zip",
+      "sha256": "7e4a3474bc8a4771abab1c13c2e1c6db6e73ece532ee00714042f39ec94bde4e",
+      "format": "zip",
+      "to": ".local/share/gnome-shell/extensions/blur-my-shell@aunetx",
+      "required": true,
+      "reason": "Blurred popup background and corner radius behind Quick Settings"
+    },
+    {
+      "id": "user-theme",
+      "pin": "EGO release 79 / version-name 50.4 (pk 75092)",
+      "url": "https://extensions.gnome.org/download-extension/user-theme%40gnome-shell-extensions.gcampax.github.com.shell-extension.zip?version_tag=75092",
+      "cache_name": "user-theme-50.4.zip",
+      "sha256": "d002bcd7d5bf780b1b943fa3617d4bc067a2174be576ec5438fcb76467390c05",
+      "format": "zip",
+      "to": ".local/share/gnome-shell/extensions/user-theme@gnome-shell-extensions.gcampax.github.com",
+      "required": true,
+      "reason": "Loads the MacQS shell theme from ~/.local/share/themes"
+    }
+  ]
+}

@@ -1,0 +1,664 @@
+/* macOS Control Center extension styles
+ * Phase 3, Step 3b: panel surface and fixed 4x4 grid geometry.
+ * Phase 3, Step 3c: exact HTML toggle tiles, badges, icons, typography,
+ * slimmer split-menu chevron area, and keyboard focus ring.
+ * Values mirror control-center-macos.html; selectors are scoped to this
+ * extension's host class so MacQS/BMS rules elsewhere remain untouched.
+ */
+
+/* ---------- Panel surface (HTML .panel) ---------- */
+.macos-control-center-host.popup-menu-content.quick-settings {
+  background-color: rgba(34, 38, 34, 0.58) !important;
+  border: 1px solid rgba(255, 255, 255, 0.11) !important;
+  border-radius: 26px !important;
+  padding: 12px !important;
+  color: #ffffff;
+  /* HTML also has inset 0 1px 0 rgba(255,255,255,.06); St supports only one
+   * box-shadow per rule and ignores excess values, so keep the outer shadow. */
+  box-shadow: none !important;
+  font-family: "Noto Sans" !important;
+}
+
+.macos-control-center-host .quick-settings-grid {
+  spacing: 0;
+}
+
+/* Shared host selector: three classes on the panel box keep these rules
+ * above MacQS's five-class popup selectors. */
+.macos-control-center-host.quick-settings.popup-menu-content .quick-settings-grid > .quick-toggle,
+.macos-control-center-host.quick-settings.popup-menu-content .quick-settings-grid > .quick-toggle:hover,
+.macos-control-center-host.quick-settings.popup-menu-content .quick-settings-grid > .quick-toggle:active,
+.macos-control-center-host.quick-settings.popup-menu-content .quick-settings-grid > .quick-toggle:active:hover,
+.macos-control-center-host.quick-settings.popup-menu-content .quick-settings-grid > .quick-toggle:checked,
+.macos-control-center-host.quick-settings.popup-menu-content .quick-settings-grid > .quick-toggle:checked:hover,
+.macos-control-center-host.quick-settings.popup-menu-content .quick-settings-grid > .quick-toggle:checked:active,
+.macos-control-center-host.quick-settings.popup-menu-content .quick-settings-grid > .quick-toggle:checked:active:hover,
+.macos-control-center-host.quick-settings.popup-menu-content .quick-settings-grid > .quick-toggle:insensitive,
+.macos-control-center-host.quick-settings.popup-menu-content .quick-settings-grid > .quick-toggle-has-menu,
+.macos-control-center-host.quick-settings.popup-menu-content .quick-settings-grid > .quick-toggle-has-menu:hover,
+.macos-control-center-host.quick-settings.popup-menu-content .quick-settings-grid > .quick-toggle-has-menu:active,
+.macos-control-center-host.quick-settings.popup-menu-content .quick-settings-grid > .quick-toggle-has-menu:active:hover,
+.macos-control-center-host.quick-settings.popup-menu-content .quick-settings-grid > .quick-toggle-has-menu:checked,
+.macos-control-center-host.quick-settings.popup-menu-content .quick-settings-grid > .quick-toggle-has-menu:checked:hover,
+.macos-control-center-host.quick-settings.popup-menu-content .quick-settings-grid > .quick-toggle-has-menu:checked:active,
+.macos-control-center-host.quick-settings.popup-menu-content .quick-settings-grid > .quick-toggle-has-menu:checked:active:hover,
+.macos-control-center-host.quick-settings.popup-menu-content .quick-settings-grid > .quick-toggle-has-menu:focus,
+.macos-control-center-host.quick-settings.popup-menu-content .quick-settings-grid > .quick-toggle-has-menu:focus:hover,
+.macos-control-center-host.quick-settings.popup-menu-content .quick-settings-grid > .quick-toggle-has-menu:checked:focus,
+.macos-control-center-host.quick-settings.popup-menu-content .quick-settings-grid > .quick-toggle-has-menu:checked:focus:hover {
+  background-color: rgba(58, 62, 58, 0.52) !important;
+  background-image: none !important;
+  border: 1px solid rgba(255, 255, 255, 0.11) !important;
+  border-radius: 30px !important;
+  color: #ffffff !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+  transition-duration: 150ms !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  min-width: 0 !important;
+  max-width: 9999px !important;
+  min-height: 0 !important;
+  max-height: 9999px !important;
+}
+
+/* Direct QuickToggle focus must not draw MacQS's inset accent ring; the
+ * extension's own offset white ring actor handles keyboard focus. */
+.macos-control-center-host.quick-settings.popup-menu-content .quick-settings-grid > .quick-toggle:focus,
+.macos-control-center-host.quick-settings.popup-menu-content .quick-settings-grid > .quick-toggle:focus:hover,
+.macos-control-center-host.quick-settings.popup-menu-content .quick-settings-grid > .quick-toggle:checked:focus,
+.macos-control-center-host.quick-settings.popup-menu-content .quick-settings-grid > .quick-toggle:checked:focus:hover {
+  background-color: rgba(58, 62, 58, 0.52) !important;
+  box-shadow: none !important;
+}
+
+/* HTML .tile:active */
+.macos-control-center-host.quick-settings.popup-menu-content .quick-settings-grid > .quick-toggle:active,
+.macos-control-center-host.quick-settings.popup-menu-content .quick-settings-grid > .quick-toggle:active:hover,
+.macos-control-center-host.quick-settings.popup-menu-content .quick-settings-grid > .quick-toggle:checked:active,
+.macos-control-center-host.quick-settings.popup-menu-content .quick-settings-grid > .quick-toggle:checked:active:hover,
+.macos-control-center-host.quick-settings.popup-menu-content .quick-settings-grid > .quick-toggle-has-menu:active,
+.macos-control-center-host.quick-settings.popup-menu-content .quick-settings-grid > .quick-toggle-has-menu:active:hover,
+.macos-control-center-host.quick-settings.popup-menu-content .quick-settings-grid > .quick-toggle-has-menu:checked:active,
+.macos-control-center-host.quick-settings.popup-menu-content .quick-settings-grid > .quick-toggle-has-menu:checked:active:hover {
+  background-color: rgba(90, 94, 90, 0.6) !important;
+}
+
+/* Dark Style is a bare circular 64px button (HTML .dark). */
+.macos-control-center-host.quick-settings.popup-menu-content .quick-settings-grid > .quick-toggle.macos-cc-role-dark-style,
+.macos-control-center-host.quick-settings.popup-menu-content .quick-settings-grid > .quick-toggle.macos-cc-role-dark-style:hover,
+.macos-control-center-host.quick-settings.popup-menu-content .quick-settings-grid > .quick-toggle.macos-cc-role-dark-style:active,
+.macos-control-center-host.quick-settings.popup-menu-content .quick-settings-grid > .quick-toggle.macos-cc-role-dark-style:active:hover,
+.macos-control-center-host.quick-settings.popup-menu-content .quick-settings-grid > .quick-toggle.macos-cc-role-dark-style:checked,
+.macos-control-center-host.quick-settings.popup-menu-content .quick-settings-grid > .quick-toggle.macos-cc-role-dark-style:checked:hover,
+.macos-control-center-host.quick-settings.popup-menu-content .quick-settings-grid > .quick-toggle.macos-cc-role-dark-style:checked:active,
+.macos-control-center-host.quick-settings.popup-menu-content .quick-settings-grid > .quick-toggle.macos-cc-role-dark-style:checked:active:hover,
+.macos-control-center-host.quick-settings.popup-menu-content .quick-settings-grid > .quick-toggle.macos-cc-role-dark-style:focus,
+.macos-control-center-host.quick-settings.popup-menu-content .quick-settings-grid > .quick-toggle.macos-cc-role-dark-style:focus:hover {
+  background-color: transparent !important;
+  background-image: none !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  color: #ffffff !important;
+}
+
+/* Split-menu outer tiles and their inner QuickToggle share one surface. */
+.macos-control-center-host.quick-settings.popup-menu-content .quick-settings-grid > .quick-toggle-has-menu > StBoxLayout {
+  spacing: 0 !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+.macos-control-center-host.quick-settings.popup-menu-content .quick-settings-grid > .quick-toggle-has-menu .quick-toggle,
+.macos-control-center-host.quick-settings.popup-menu-content .quick-settings-grid > .quick-toggle-has-menu .quick-toggle:hover,
+.macos-control-center-host.quick-settings.popup-menu-content .quick-settings-grid > .quick-toggle-has-menu .quick-toggle:active,
+.macos-control-center-host.quick-settings.popup-menu-content .quick-settings-grid > .quick-toggle-has-menu .quick-toggle:active:hover,
+.macos-control-center-host.quick-settings.popup-menu-content .quick-settings-grid > .quick-toggle-has-menu .quick-toggle:checked,
+.macos-control-center-host.quick-settings.popup-menu-content .quick-settings-grid > .quick-toggle-has-menu .quick-toggle:checked:hover,
+.macos-control-center-host.quick-settings.popup-menu-content .quick-settings-grid > .quick-toggle-has-menu .quick-toggle:checked:active,
+.macos-control-center-host.quick-settings.popup-menu-content .quick-settings-grid > .quick-toggle-has-menu .quick-toggle:checked:active:hover,
+.macos-control-center-host.quick-settings.popup-menu-content .quick-settings-grid > .quick-toggle-has-menu .quick-toggle:insensitive,
+.macos-control-center-host.quick-settings.popup-menu-content .quick-settings-grid > .quick-toggle-has-menu .quick-toggle:focus,
+.macos-control-center-host.quick-settings.popup-menu-content .quick-settings-grid > .quick-toggle-has-menu .quick-toggle:focus:hover,
+.macos-control-center-host.quick-settings.popup-menu-content .quick-settings-grid > .quick-toggle-has-menu .quick-toggle:checked:focus,
+.macos-control-center-host.quick-settings.popup-menu-content .quick-settings-grid > .quick-toggle-has-menu .quick-toggle:checked:focus:hover {
+  background-color: transparent !important;
+  background-image: none !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  min-width: 0 !important;
+  max-width: 9999px !important;
+  min-height: 0 !important;
+  max-height: 9999px !important;
+  color: #ffffff !important;
+}
+
+/* Slim chevron area and zero-width separator so Bluetooth and Wi-Fi fit in
+ * the 2-column tile; the button remains full-height and clickable. */
+.macos-control-center-host.quick-settings.popup-menu-content .quick-settings-grid > .quick-toggle-has-menu .quick-toggle-separator,
+.macos-control-center-host.quick-settings.popup-menu-content .quick-settings-grid > .quick-toggle-has-menu:checked .quick-toggle-separator {
+  width: 0 !important;
+  min-width: 0 !important;
+  max-width: 0 !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  background-color: transparent !important;
+  border: none !important;
+}
+
+.macos-control-center-host.quick-settings.popup-menu-content .quick-settings-grid > .quick-toggle-has-menu .quick-toggle-menu-button,
+.macos-control-center-host.quick-settings.popup-menu-content .quick-settings-grid > .quick-toggle-has-menu .quick-toggle-menu-button:hover,
+.macos-control-center-host.quick-settings.popup-menu-content .quick-settings-grid > .quick-toggle-has-menu .quick-toggle-menu-button:active,
+.macos-control-center-host.quick-settings.popup-menu-content .quick-settings-grid > .quick-toggle-has-menu .quick-toggle-menu-button:checked,
+.macos-control-center-host.quick-settings.popup-menu-content .quick-settings-grid > .quick-toggle-has-menu .quick-toggle-menu-button:focus,
+.macos-control-center-host.quick-settings.popup-menu-content .quick-settings-grid > .quick-toggle-has-menu .quick-toggle-menu-button:focus:hover,
+.macos-control-center-host.quick-settings.popup-menu-content .quick-settings-grid > .quick-toggle-has-menu .quick-toggle-menu-button:checked:focus,
+.macos-control-center-host.quick-settings.popup-menu-content .quick-settings-grid > .quick-toggle-has-menu .quick-toggle-menu-button:checked:focus:hover {
+  background-color: transparent !important;
+  background-image: none !important;
+  border: none !important;
+  border-radius: 0 30px 30px 0 !important;
+  box-shadow: none !important;
+  padding: 0 2px !important;
+  margin: 0 !important;
+  min-width: 0 !important;
+  max-width: 9999px !important;
+  min-height: 0 !important;
+  max-height: 9999px !important;
+  color: #ffffff !important;
+}
+
+.macos-control-center-host.quick-settings.popup-menu-content .quick-settings-grid > .quick-toggle-has-menu .quick-toggle-menu-button StIcon {
+  icon-size: 14px !important;
+  color: inherit !important;
+}
+
+/* Toggle internal row geometry (HTML .tile padding/gap). */
+.macos-control-center-host.quick-settings.popup-menu-content .quick-settings-grid > .quick-toggle-has-menu .quick-toggle > StBoxLayout {
+  spacing: 8px !important;
+  padding: 0 0 0 8px !important;
+  margin: 0 !important;
+}
+
+.macos-control-center-host.quick-settings.popup-menu-content .quick-settings-grid > .quick-toggle.macos-cc-role-focus > StBoxLayout {
+  spacing: 10px !important;
+  padding: 0 12px 0 14px !important;
+  margin: 0 !important;
+}
+
+.macos-control-center-host.quick-settings.popup-menu-content .quick-settings-grid > .quick-toggle.macos-cc-role-dark-style > StBoxLayout {
+  spacing: 0 !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+/* Circular badge (HTML .badge / .on .badge). */
+.macos-control-center-host.quick-settings.popup-menu-content .macos-cc-badge {
+  background-color: rgba(255, 255, 255, 0.2) !important;
+  background-image: none !important;
+  border: none !important;
+  border-radius: 999px !important;
+  box-shadow: none !important;
+  transition-duration: 200ms !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+.macos-control-center-host.quick-settings.popup-menu-content .macos-cc-badge-icon {
+  -st-icon-style: regular !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+.macos-control-center-host.quick-settings.popup-menu-content .macos-cc-role-wifi:checked .macos-cc-badge,
+.macos-control-center-host.quick-settings.popup-menu-content .macos-cc-role-bluetooth:checked .macos-cc-badge,
+.macos-control-center-host.quick-settings.popup-menu-content .macos-cc-role-focus:checked .macos-cc-badge,
+.macos-control-center-host.quick-settings.popup-menu-content .macos-cc-role-dark-style:checked .macos-cc-badge,
+.macos-control-center-host.quick-settings.popup-menu-content .macos-cc-role-airplane:checked .macos-cc-badge,
+.macos-control-center-host.quick-settings.popup-menu-content .macos-cc-role-wifi.macos-cc-on .macos-cc-badge,
+.macos-control-center-host.quick-settings.popup-menu-content .macos-cc-role-bluetooth.macos-cc-on .macos-cc-badge,
+.macos-control-center-host.quick-settings.popup-menu-content .macos-cc-role-focus.macos-cc-on .macos-cc-badge,
+.macos-control-center-host.quick-settings.popup-menu-content .macos-cc-role-airplane.macos-cc-on .macos-cc-badge,
+.macos-control-center-host.quick-settings.popup-menu-content .macos-cc-role-airdrop.macos-cc-on .macos-cc-badge,
+.macos-control-center-host.quick-settings.popup-menu-content .macos-cc-role-dark-style.macos-cc-on .macos-cc-badge {
+  background-color: #ffffff !important;
+}
+
+/* Typography (HTML .txt b / .txt small). */
+.macos-control-center-host.quick-settings.popup-menu-content .macos-cc-title {
+  font-family: "Noto Sans" !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.1px !important;
+  color: #ffffff !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  text-shadow: none !important;
+}
+
+.macos-control-center-host.quick-settings.popup-menu-content .macos-cc-subtitle {
+  font-family: "Noto Sans" !important;
+  font-size: 12px !important;
+  font-weight: 400 !important;
+  color: rgba(255, 255, 255, 0.62) !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  text-shadow: none !important;
+}
+
+/* ---------- HTML-spec stroke icons: footer, sliders, chevrons ---------- */
+.macos-control-center-host.quick-settings.popup-menu-content .macos-cc-chevron {
+  icon-size: 14px !important;
+  color: #ffffff !important;
+  -st-icon-style: regular !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+.macos-control-center-host.quick-settings.popup-menu-content .macos-cc-slider-icon {
+  icon-size: 18px !important;
+  color: #ffffff !important;
+  -st-icon-style: regular !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+.macos-control-center-host.quick-settings.popup-menu-content .macos-cc-slider-end {
+  padding: 0 !important;
+  margin: 0 !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
+.macos-control-center-host.quick-settings.popup-menu-content .macos-cc-footer-icon {
+  icon-size: 20px !important;
+  color: #ffffff !important;
+  -st-icon-style: regular !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+.macos-control-center-host.quick-settings.popup-menu-content .quick-settings-grid > .quick-slider.macos-cc-slider-card,
+.macos-control-center-host.quick-settings.popup-menu-content .quick-settings-grid > .quick-slider.macos-cc-slider-card:hover,
+.macos-control-center-host.quick-settings.popup-menu-content .quick-settings-grid > .quick-slider.macos-cc-slider-card:focus,
+.macos-control-center-host.quick-settings.popup-menu-content .quick-settings-grid > .quick-slider.macos-cc-slider-card:active,
+.macos-control-center-host.quick-settings.popup-menu-content .quick-settings-grid > .quick-slider.macos-cc-slider-card:checked {
+  background-color: rgba(58, 62, 58, 0.52) !important;
+  background-image: none !important;
+  border: 1px solid rgba(255, 255, 255, 0.11) !important;
+  border-radius: 24px !important;
+  box-shadow: none !important;
+  padding: 10px 14px 12px !important;
+  margin: 0 !important;
+  min-height: 0 !important;
+  max-height: 9999px !important;
+  color: #ffffff !important;
+  text-shadow: none !important;
+}
+
+.macos-control-center-host.quick-settings.popup-menu-content .quick-settings-grid > .macos-cc-slider-card .macos-cc-slider-content {
+  spacing: 6px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+.macos-control-center-host.quick-settings.popup-menu-content .quick-settings-grid > .macos-cc-slider-card .macos-cc-slider-title {
+  font-family: "Noto Sans" !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.1px !important;
+  color: #ffffff !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  text-shadow: none !important;
+}
+
+.macos-control-center-host.quick-settings.popup-menu-content .quick-settings-grid > .macos-cc-slider-card .macos-cc-slider-row {
+  spacing: 8px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+.macos-control-center-host.quick-settings.popup-menu-content .quick-settings-grid > .macos-cc-slider-card .icon-button,
+.macos-control-center-host.quick-settings.popup-menu-content .quick-settings-grid > .macos-cc-slider-card .icon-button:hover,
+.macos-control-center-host.quick-settings.popup-menu-content .quick-settings-grid > .macos-cc-slider-card .icon-button:active,
+.macos-control-center-host.quick-settings.popup-menu-content .quick-settings-grid > .macos-cc-slider-card .icon-button:checked {
+  background-color: transparent !important;
+  background-image: none !important;
+  border-radius: 999px !important;
+  box-shadow: none !important;
+  padding: 5px !important;
+  color: #ffffff !important;
+}
+
+.macos-control-center-host.quick-settings.popup-menu-content .quick-settings-grid > .macos-cc-slider-card .icon-button:focus {
+  background-color: transparent !important;
+  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.82) !important;
+}
+
+.macos-control-center-host.quick-settings.popup-menu-content .macos-cc-slider-card .slider-bin,
+.macos-control-center-host.quick-settings.popup-menu-content .macos-cc-slider-card .slider-bin:hover {
+  /* Keep the native horizontal padding but drop vertical padding so the
+   * knob can grow from 18px to 21px without changing row/card height. */
+  padding: 0 4px !important;
+  /* Fixed 24px track row: the native 18px/21px knob is painted inside this
+   * height, so the hover growth is visible without changing card height. */
+  min-height: 24px !important;
+  border-radius: 999px !important;
+  background-color: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+
+.macos-control-center-host.quick-settings.popup-menu-content .macos-cc-slider-card .slider-bin:focus {
+  background-color: transparent !important;
+  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.82) !important;
+}
+
+.macos-control-center-host.quick-settings.popup-menu-content .macos-cc-slider-card .slider,
+.macos-control-center-host.quick-settings.popup-menu-content .macos-cc-slider-card .slider:hover {
+  color: #ffffff !important;
+  -barlevel-height: 6px !important;
+  -barlevel-background-color: rgba(255, 255, 255, 0.20) !important;
+  -barlevel-active-background-color: #ffffff !important;
+  -barlevel-overdrive-color: #ffffff !important;
+  -barlevel-overdrive-separator-width: 0px !important;
+  -slider-handle-radius: 9px !important;
+}
+
+.macos-control-center-host.quick-settings.popup-menu-content .macos-cc-slider-card .slider.macos-cc-slider-knob-active {
+  -slider-handle-radius: 10.5px !important;
+}
+
+.macos-control-center-host.quick-settings.popup-menu-content .macos-cc-slider-shadow {
+  background-color: transparent !important;
+  background-image: none !important;
+  border: none !important;
+  border-radius: 999px !important;
+  box-shadow: 0 2px 5px 0 rgba(0, 0, 0, 0.38) !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+/* Keep the native 38px footer circles while the custom icon is 20px. */
+.macos-control-center-host.quick-settings.popup-menu-content .quick-settings-grid .quick-settings-system-item .icon-button {
+  padding: 9px !important;
+  color: #ffffff !important;
+}
+
+.macos-control-center-host.quick-settings.popup-menu-content .quick-settings-grid > .quick-toggle-has-menu .quick-toggle-menu-button,
+.macos-control-center-host.quick-settings.popup-menu-content .quick-settings-grid > .quick-toggle-has-menu .quick-toggle-menu-button:hover,
+.macos-control-center-host.quick-settings.popup-menu-content .quick-settings-grid > .quick-toggle-has-menu .quick-toggle-menu-button:active,
+.macos-control-center-host.quick-settings.popup-menu-content .quick-settings-grid > .quick-toggle-has-menu .quick-toggle-menu-button:checked,
+.macos-control-center-host.quick-settings.popup-menu-content .quick-settings-grid > .quick-toggle-has-menu .quick-toggle-menu-button:focus,
+.macos-control-center-host.quick-settings.popup-menu-content .quick-settings-grid > .quick-toggle-has-menu .quick-toggle-menu-button:focus:hover,
+.macos-control-center-host.quick-settings.popup-menu-content .quick-settings-grid > .quick-toggle-has-menu .quick-toggle-menu-button:checked:focus,
+.macos-control-center-host.quick-settings.popup-menu-content .quick-settings-grid > .quick-toggle-has-menu .quick-toggle-menu-button:checked:focus:hover {
+  color: #ffffff !important;
+}
+
+/* ---------- New tile layouts: AirDrop, Airplane, Night Light ---------- */
+.macos-control-center-host.quick-settings.popup-menu-content .quick-settings-grid > .quick-toggle.macos-cc-role-airdrop > StBoxLayout,
+.macos-control-center-host.quick-settings.popup-menu-content .quick-settings-grid > .quick-toggle.macos-cc-role-airplane > StBoxLayout {
+  spacing: 10px !important;
+  padding: 0 12px 0 14px !important;
+  margin: 0 !important;
+}
+
+.macos-control-center-host.quick-settings.popup-menu-content .quick-settings-grid > .quick-toggle.macos-cc-role-night-light {
+  border-radius: 24px !important;
+}
+
+.macos-control-center-host.quick-settings.popup-menu-content .quick-settings-grid > .quick-toggle.macos-cc-role-night-light > StBoxLayout {
+  spacing: 0 !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+.macos-control-center-host.quick-settings.popup-menu-content .quick-settings-grid > .quick-toggle.macos-cc-role-night-light.macos-cc-on,
+.macos-control-center-host.quick-settings.popup-menu-content .quick-settings-grid > .quick-toggle.macos-cc-role-night-light:checked,
+.macos-control-center-host.quick-settings.popup-menu-content .quick-settings-grid > .quick-toggle.macos-cc-role-night-light:checked:hover,
+.macos-control-center-host.quick-settings.popup-menu-content .quick-settings-grid > .quick-toggle.macos-cc-role-night-light.macos-cc-on:hover,
+.macos-control-center-host.quick-settings.popup-menu-content .quick-settings-grid > .quick-toggle.macos-cc-role-night-light:checked:active,
+.macos-control-center-host.quick-settings.popup-menu-content .quick-settings-grid > .quick-toggle.macos-cc-role-night-light.macos-cc-on:active {
+  background-color: #ffffff !important;
+}
+
+.macos-control-center-host.quick-settings.popup-menu-content .macos-cc-badge-square,
+.macos-control-center-host.quick-settings.popup-menu-content .macos-cc-role-night-light .macos-cc-badge {
+  background-color: transparent !important;
+  background-image: none !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
+/* ---------- Media card (full-width, square art left, text/controls right) ---------- */
+.macos-control-center-host.quick-settings.popup-menu-content .quick-settings-grid > .macos-cc-media {
+  background-color: rgba(58, 62, 58, 0.52) !important;
+  background-image: none !important;
+  border: 1px solid rgba(255, 255, 255, 0.11) !important;
+  border-radius: 28px !important;
+  box-shadow: none !important;
+  color: #ffffff !important;
+  padding: 12px 14px !important;
+  margin: 0 !important;
+  spacing: 12px !important;
+  min-width: 0 !important;
+  max-width: 9999px !important;
+  min-height: 0 !important;
+  max-height: 9999px !important;
+  text-shadow: none !important;
+}
+
+.macos-control-center-host.quick-settings.popup-menu-content .macos-cc-media-art {
+  background-color: rgba(255, 255, 255, 0.10) !important;
+  background-image: none;
+  background-position: 0px 0px !important;
+  background-repeat: no-repeat !important;
+  background-size: cover !important;
+  border: 1px solid rgba(255, 255, 255, 0.11) !important;
+  border-radius: 16px !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+.macos-control-center-host.quick-settings.popup-menu-content .macos-cc-media-info {
+  spacing: 4px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+.macos-control-center-host.quick-settings.popup-menu-content .macos-cc-media-line {
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.macos-control-center-host.quick-settings.popup-menu-content .macos-cc-media-title {
+  font-family: "Noto Sans" !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.1px !important;
+  color: #ffffff !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  text-shadow: none !important;
+}
+
+.macos-control-center-host.quick-settings.popup-menu-content .macos-cc-media-artist {
+  font-family: "Noto Sans" !important;
+  font-size: 12px !important;
+  font-weight: 400 !important;
+  color: rgba(255, 255, 255, 0.62) !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  text-shadow: none !important;
+}
+
+.macos-control-center-host.quick-settings.popup-menu-content .macos-cc-media-ctrl {
+  spacing: 0 !important;
+  padding: 0 !important;
+  margin: 2px 0 0 0 !important;
+}
+
+.macos-control-center-host.quick-settings.popup-menu-content .macos-cc-media-button,
+.macos-control-center-host.quick-settings.popup-menu-content .macos-cc-media-button:hover,
+.macos-control-center-host.quick-settings.popup-menu-content .macos-cc-media-button:active,
+.macos-control-center-host.quick-settings.popup-menu-content .macos-cc-media-button:active:hover,
+.macos-control-center-host.quick-settings.popup-menu-content .macos-cc-media-button:focus,
+.macos-control-center-host.quick-settings.popup-menu-content .macos-cc-media-button:focus:hover,
+.macos-control-center-host.quick-settings.popup-menu-content .macos-cc-media-button:checked,
+.macos-control-center-host.quick-settings.popup-menu-content .macos-cc-media-button:checked:hover,
+.macos-control-center-host.quick-settings.popup-menu-content .macos-cc-media-button:insensitive {
+  background-color: transparent !important;
+  background-image: none !important;
+  border: 2px solid transparent !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  color: #ffffff !important;
+  width: 34px !important;
+  height: 34px !important;
+  padding: 2px !important;
+  margin: 0 !important;
+  min-width: 34px !important;
+  max-width: 34px !important;
+  min-height: 34px !important;
+  max-height: 34px !important;
+  text-shadow: none !important;
+  transition-duration: 150ms !important;
+}
+
+.macos-control-center-host.quick-settings.popup-menu-content .macos-cc-media-button.macos-cc-media-enabled:focus,
+.macos-control-center-host.quick-settings.popup-menu-content .macos-cc-media-button.macos-cc-media-enabled:focus:hover {
+  border-color: #ffffff !important;
+}
+
+.macos-control-center-host.quick-settings.popup-menu-content .macos-cc-media-icon {
+  icon-size: 26px !important;
+  color: #ffffff !important;
+  -st-icon-style: regular !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+/* Keyboard focus ring: 2px solid #fff, 2px offset (outline is unsupported
+ * with focus-visible in St, so a dedicated actor is positioned by the layout). */
+.macos-control-center-host .macos-cc-focus-ring {
+  background-color: transparent !important;
+  background-image: none !important;
+  border: 2px solid #ffffff !important;
+  border-radius: 32px !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+.macos-control-center-host .macos-cc-focus-ring.macos-cc-focus-dark {
+  border-radius: 0 !important;
+}
+
+.macos-control-center-host .macos-cc-focus-ring.macos-cc-focus-square {
+  border-radius: 26px !important;
+}
+
+/* ---------- Phase 3 polish: Edit Controls pill and hover feedback ---------- */
+.macos-control-center-host.quick-settings.popup-menu-content .macos-cc-edit-pill,
+.macos-control-center-host.quick-settings.popup-menu-content .macos-cc-edit-pill:hover,
+.macos-control-center-host.quick-settings.popup-menu-content .macos-cc-edit-pill:active,
+.macos-control-center-host.quick-settings.popup-menu-content .macos-cc-edit-pill:checked,
+.macos-control-center-host.quick-settings.popup-menu-content .macos-cc-edit-pill:focus {
+  background-color: rgba(255, 255, 255, 0.10) !important;
+  background-image: none !important;
+  border: none !important;
+  border-radius: 999px !important;
+  box-shadow: none !important;
+  color: rgba(255, 255, 255, 0.72) !important;
+  padding: 6px 16px !important;
+  margin: 0 !important;
+  min-height: 0 !important;
+  max-height: 9999px !important;
+  text-shadow: none !important;
+  transition-duration: 150ms !important;
+}
+
+.macos-control-center-host.quick-settings.popup-menu-content .macos-cc-edit-pill:focus {
+  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.85) !important;
+}
+
+.macos-control-center-host.quick-settings.popup-menu-content .macos-cc-edit-label {
+  font-family: "Noto Sans" !important;
+  font-size: 12px !important;
+  font-weight: 500 !important;
+  color: rgba(255, 255, 255, 0.72) !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  text-shadow: none !important;
+}
+
+/* Hover lighten: +~7% white over the base rgba(58,62,58,.52) surface. */
+.macos-control-center-host.quick-settings.popup-menu-content .quick-settings-grid > .quick-toggle.macos-cc-hover,
+.macos-control-center-host.quick-settings.popup-menu-content .quick-settings-grid > .quick-toggle-has-menu.macos-cc-hover {
+  background-color: rgba(72, 76, 72, 0.56) !important;
+}
+
+.macos-control-center-host.quick-settings.popup-menu-content .quick-settings-grid > .quick-toggle.macos-cc-role-dark-style.macos-cc-hover {
+  background-color: transparent !important;
+}
+
+.macos-control-center-host.quick-settings.popup-menu-content .quick-settings-grid > .quick-toggle.macos-cc-role-dark-style.macos-cc-hover .macos-cc-badge {
+  background-color: rgba(255, 255, 255, 0.27) !important;
+}
+
+.macos-control-center-host.quick-settings.popup-menu-content .quick-settings-grid > .quick-toggle.macos-cc-role-night-light.macos-cc-on.macos-cc-hover,
+.macos-control-center-host.quick-settings.popup-menu-content .quick-settings-grid > .quick-toggle.macos-cc-role-night-light:checked.macos-cc-hover {
+  background-color: #ffffff !important;
+}
+
+.macos-control-center-host.quick-settings.popup-menu-content .macos-cc-edit-pill.macos-cc-hover {
+  background-color: rgba(255, 255, 255, 0.17) !important;
+}
+
+.macos-control-center-host.quick-settings.popup-menu-content .macos-cc-media-button.macos-cc-hover {
+  background-color: rgba(255, 255, 255, 0.08) !important;
+  border-radius: 999px !important;
+}
+
+.macos-control-center-host.quick-settings.popup-menu-content .quick-settings-grid .quick-settings-system-item .icon-button,
+.macos-control-center-host.quick-settings.popup-menu-content .quick-settings-grid .quick-settings-system-item .power-item {
+  transition-duration: 150ms !important;
+}
+
+.macos-control-center-host.quick-settings.popup-menu-content .quick-settings-grid .quick-settings-system-item .icon-button.macos-cc-hover {
+  background-color: rgba(255, 255, 255, 0.10) !important;
+  border-radius: 999px !important;
+  color: #ffffff !important;
+}
+
+.macos-control-center-host.quick-settings.popup-menu-content .quick-settings-grid .quick-settings-system-item .power-item.macos-cc-hover {
+  background-color: rgba(25, 48, 33, 0.72) !important;
+  border-color: rgba(96, 140, 125, 0.40) !important;
+}
+
+/* Reduced motion: no CSS easing when org.gnome.desktop.interface enable-animations=false. */
+.macos-control-center-host.macos-cc-no-animations.quick-settings.popup-menu-content .quick-settings-grid > .quick-toggle,
+.macos-control-center-host.macos-cc-no-animations.quick-settings.popup-menu-content .quick-settings-grid > .quick-toggle-has-menu,
+.macos-control-center-host.macos-cc-no-animations.quick-settings.popup-menu-content .quick-settings-grid .quick-toggle,
+.macos-control-center-host.macos-cc-no-animations.quick-settings.popup-menu-content .macos-cc-badge,
+.macos-control-center-host.macos-cc-no-animations.quick-settings.popup-menu-content .macos-cc-media-button,
+.macos-control-center-host.macos-cc-no-animations.quick-settings.popup-menu-content .macos-cc-edit-pill,
+.macos-control-center-host.macos-cc-no-animations.quick-settings.popup-menu-content .quick-settings-grid .quick-settings-system-item .icon-button,
+.macos-control-center-host.macos-cc-no-animations.quick-settings.popup-menu-content .quick-settings-grid .quick-settings-system-item .power-item,
+.macos-control-center-host.macos-cc-no-animations.quick-settings.popup-menu-content .quick-settings-grid > .quick-toggle.button,
+.macos-control-center-host.macos-cc-no-animations.quick-settings.popup-menu-content .quick-settings-grid .macos-cc-badge {
+  transition-duration: 0ms !important;
+}
