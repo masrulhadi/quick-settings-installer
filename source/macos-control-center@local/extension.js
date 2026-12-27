@@ -17,11 +17,17 @@ const HOST_STYLE_CLASS = 'macos-control-center-host';
 const READY_POLL_MS = 100;
 const READY_TIMEOUT_US = 15 * GLib.USEC_PER_SEC;
 
-// Geometry spec from control-center-macos.html:
-// .panel width 312px border-box -> 286px content width (12px padding + 1px border
-// on each side); .grid 4 columns, 64px rows, 8px gap -> 65.5px columns.
+// Geometry: panel width 312px border-box -> 286px content width (12px padding
+// + 1px border on each side); 4 columns, 64px rows, 8px gap -> 65.5px columns.
+// macOS 26 (Tahoe) Control Center layout, measured from the release UI:
+//   row 0:  [ Wi-Fi pill 2x1 ] [ Media card 2x2 ]
+//   row 1:  [ Bluetooth 2x1  ] [   (media)       ]
+//   row 2:  [ AirDrop 2x1 ] [Airplane] [Night Light]
+//   row 3:  [ Dark ] [ Screenshot ] [ Focus pill 2x1 ]
+// followed by: Display card, Sound card, system round row (Screenshot,
+// Settings, Lock, Power) inside the SystemItem, then the Edit Controls pill.
 const GRID_COLUMNS = 4;
-const GRID_ROWS = 5;
+const GRID_ROWS = 4;
 const GRID_CELL_HEIGHT = 64;
 const GRID_GAP = 8;
 const GRID_WIDTH = 286;
@@ -29,82 +35,90 @@ const GRID_HEIGHT =
     GRID_ROWS * GRID_CELL_HEIGHT + (GRID_ROWS - 1) * GRID_GAP;
 
 const GRID_SLOTS = Object.freeze({
-    media: {col: 0, row: 0, colSpan: 4, rowSpan: 2},
-    wifi: {col: 0, row: 2, colSpan: 2, rowSpan: 1},
-    bluetooth: {col: 2, row: 2, colSpan: 2, rowSpan: 1},
-    airdrop: {col: 0, row: 3, colSpan: 2, rowSpan: 1},
-    airplane: {col: 2, row: 3, colSpan: 2, rowSpan: 1},
-    'dark-style': {col: 0, row: 4, colSpan: 1, rowSpan: 1},
-    'night-light': {col: 1, row: 4, colSpan: 1, rowSpan: 1},
-    focus: {col: 2, row: 4, colSpan: 2, rowSpan: 1},
+    wifi: {col: 0, row: 0, colSpan: 2, rowSpan: 1},
+    media: {col: 2, row: 0, colSpan: 2, rowSpan: 2},
+    bluetooth: {col: 0, row: 1, colSpan: 2, rowSpan: 1},
+    airdrop: {col: 0, row: 2, colSpan: 2, rowSpan: 1},
+    airplane: {col: 2, row: 2, colSpan: 1, rowSpan: 1},
+    'night-light': {col: 3, row: 2, colSpan: 1, rowSpan: 1},
+    'dark-style': {col: 0, row: 3, colSpan: 1, rowSpan: 1},
+    screenshot: {col: 1, row: 3, colSpan: 1, rowSpan: 1},
+    focus: {col: 2, row: 3, colSpan: 2, rowSpan: 1},
 });
+
 
 // Vertical order and spacing for full-width sections below the 4x4 grid.
 const SECTION_ORDER = Object.freeze([
     'brightness',
     'sound',
-    'edit',
     'system',
+    'edit',
 ]);
 const SECTION_GAPS = Object.freeze({
     brightness: 8,
     sound: 8,
-    edit: 8,
     system: 8,
+    edit: 6,
 });
 
 // Visual presentation for the native toggles placed in the 4x4 grid.
-// Icons are exact copies of the HTML SVG symbols, pre-colored per state.
+// Pills carry a white circular badge when ON; round tiles show a bare glyph.
 const TOGGLE_PRESENTATION = Object.freeze({
     wifi: {
         assetStem: 'wifi',
         title: 'Wi-Fi',
         subtitleMode: 'connectivity',
-        badgeSize: 36,
-        iconSize: 20,
-        activeAsset: 'wifi-sage.svg',
+        badgeSize: 40,
+        iconSize: 21,
+        activeAsset: 'wifi-blue.svg',
+        shape: 'pill',
     },
     bluetooth: {
         assetStem: 'bt',
         title: 'Bluetooth',
         subtitleMode: 'connectivity',
-        badgeSize: 36,
-        iconSize: 20,
-        activeAsset: 'bt-sage.svg',
+        badgeSize: 40,
+        iconSize: 21,
+        activeAsset: 'bt-blue.svg',
+        shape: 'pill',
     },
     'dark-style': {
         assetStem: 'contrast',
         title: null,
         subtitleMode: null,
-        badgeSize: 64,
-        iconSize: 28,
+        badgeSize: 44,
+        iconSize: 24,
         activeAsset: 'contrast-dark.svg',
         shape: 'round',
+        accessibleName: 'Dark Style',
     },
     focus: {
         assetStem: 'moon',
         title: 'Focus',
         subtitleMode: null,
-        badgeSize: 36,
-        iconSize: 20,
+        badgeSize: 40,
+        iconSize: 21,
         activeAsset: 'moon-focus.svg',
+        shape: 'pill',
     },
     airplane: {
         assetStem: 'airplane',
-        title: 'Airplane',
-        subtitleMode: 'connectivity',
-        badgeSize: 36,
-        iconSize: 20,
-        activeAsset: 'airplane-sage.svg',
+        title: null,
+        subtitleMode: null,
+        badgeSize: 44,
+        iconSize: 24,
+        activeAsset: 'airplane-orange.svg',
+        shape: 'round',
+        accessibleName: 'Airplane Mode',
     },
     'night-light': {
         assetStem: 'nightlight',
         title: null,
         subtitleMode: null,
-        badgeSize: 30,
-        iconSize: 30,
-        activeAsset: 'nightlight-sage.svg',
-        shape: 'square',
+        badgeSize: 44,
+        iconSize: 24,
+        activeAsset: 'nightlight-orange.svg',
+        shape: 'round',
         accessibleName: 'Night Light',
     },
 });
@@ -123,7 +137,7 @@ const SLIDER_ICON_SIZE = 18;
 const SLIDER_PRESENTATION = Object.freeze({
     brightness: {
         title: 'Display',
-        start: 'sun.svg',
+        start: 'sun-small.svg',
         end: 'sun.svg',
     },
     sound: {
@@ -154,14 +168,14 @@ const FOOTER_PRESENTATION = Object.freeze({
 // prev/next and .85 for play/pause).
 const MEDIA_PRESENTATION = Object.freeze({
     idleText: 'Not Playing',
-    artSize: 108,
+    artSize: 48,
     prevAsset: 'media-prev.svg',
     nextAsset: 'media-next.svg',
     playAsset: 'media-play.svg',
     pauseAsset: 'media-pause.svg',
-    iconSize: 26,
-    prevNextOpacity: 140,
-    playOpacity: 217,
+    iconSize: 22,
+    prevNextOpacity: 178,
+    playOpacity: 255,
 });
 
 // Marquee timings for overflowing media title/artist lines.
@@ -177,9 +191,9 @@ const AIRDROP_PRESENTATION = Object.freeze({
     runningSubtitle: 'Running',
     missingSubtitle: 'Not installed',
     iconAsset: 'airdrop-white.svg',
-    activeAsset: 'airdrop-sage.svg',
-    badgeSize: 36,
-    iconSize: 20,
+    activeAsset: 'airdrop-blue.svg',
+    badgeSize: 40,
+    iconSize: 21,
 });
 
 // Allocates a line label either constrained to the clip width (ellipsized) or
@@ -704,6 +718,39 @@ export default class MacOSControlCenterExtension extends Extension {
         const airdrop = this._createAirDropTile(grid, layout, menu);
         mappedChildren.add(airdrop);
         roleActors.set('airdrop', airdrop);
+
+        // Tahoe grid row 3: [Dark] [Screenshot] [Focus pill]. Move the native
+        // ScreenshotItem out of SystemItem into the free grid slot so it keeps
+        // its native action and menu behaviour; restore it on disable.
+        const system = roleActors.get('system');
+        if (system) {
+            const shot = this._findScreenshotItem(system);
+            const shotParent = shot?.get_parent?.() ?? null;
+            if (shot && shotParent && shotParent === (system.child ?? system.get_child?.())) {
+                const shotIndex = shotParent.get_children().indexOf(shot);
+                shotParent.remove_child(shot);
+                grid.add_child(shot);
+                layout.child_set_property(grid, shot, 'role', 'screenshot');
+                shot.add_style_class_name('macos-cc-role-screenshot');
+                mappedChildren.add(shot);
+                roleActors.set('screenshot', shot);
+                this._journal.add(
+                    'restore screenshot item to SystemItem',
+                    () => {
+                        try {
+                            shot.remove_style_class_name('macos-cc-role-screenshot');
+                            if (shot.get_parent() === grid)
+                                grid.remove_child(shot);
+                            if (shotParent) {
+                                const idx = Math.min(shotIndex, shotParent.get_children().length);
+                                shotParent.insert_child_at_index(shot, idx);
+                            }
+                        } catch (e) {
+                            console.error(`${LOG_PREFIX} screenshot item restore failed: ${e}`);
+                        }
+                    });
+            }
+        }
 
         const editPill = this._createEditPill(grid, layout, menu);
         mappedChildren.add(editPill);
@@ -1546,7 +1593,8 @@ export default class MacOSControlCenterExtension extends Extension {
             for (const [role, asset] of Object.entries(FOOTER_PRESENTATION)) {
                 const item = items[role];
                 if (!item) {
-                    console.warn(`${LOG_PREFIX} footer ${role} item not found; skipping icon`);
+                    if (role !== 'screenshot')
+                        console.warn(`${LOG_PREFIX} footer ${role} item not found; skipping icon`);
                     continue;
                 }
                 this._replaceButtonIcon(
@@ -1558,6 +1606,22 @@ export default class MacOSControlCenterExtension extends Extension {
             }
         } catch (e) {
             console.error(`${LOG_PREFIX} footer presentation failed: ${e}`);
+        }
+
+        // The screenshot item now lives in the round grid row: give it the
+        // round camera glyph from the Tahoe icon set.
+        const shot = roleActors.get('screenshot');
+        if (shot) {
+            try {
+                this._replaceButtonIcon(
+                    shot,
+                    'shot-round.svg',
+                    FOOTER_ICON_SIZE,
+                    'macos-cc-footer-icon macos-cc-round-shot',
+                    'round screenshot icon');
+            } catch (e) {
+                console.error(`${LOG_PREFIX} screenshot round icon failed: ${e}`);
+            }
         }
     }
 
@@ -1583,9 +1647,6 @@ export default class MacOSControlCenterExtension extends Extension {
             if (item === shutdown || /ShutdownItem/i.test(typeName) ||
                 /shutdown/i.test(iconName)) {
                 result.power = item;
-            } else if (/ScreenshotItem/i.test(typeName) ||
-                /screenshooter/i.test(iconName)) {
-                result.screenshot = item;
             } else if (/LockItem/i.test(typeName) || /lock/i.test(iconName)) {
                 result.lock = item;
             } else if (/SettingsItem/i.test(typeName) ||
@@ -1606,6 +1667,24 @@ export default class MacOSControlCenterExtension extends Extension {
         }
 
         return result;
+    }
+
+    _findScreenshotItem(system) {
+        const box = system.child ?? system.get_child?.() ?? null;
+        for (const item of box?.get_children?.() ?? []) {
+            if (!item)
+                continue;
+            const typeName = item.constructor?.$gtype?.name ?? '';
+            let iconName = '';
+            try {
+                iconName = item.icon_name ?? '';
+            } catch (_) {
+                // Non-icon actors have no icon-name property.
+            }
+            if (/ScreenshotItem/i.test(typeName) || /screenshooter/i.test(iconName))
+                return item;
+        }
+        return null;
     }
 
     _createEditPill(grid, layout, menu) {
@@ -1707,6 +1786,10 @@ export default class MacOSControlCenterExtension extends Extension {
         const airdrop = roleActors.get('airdrop');
         if (airdrop)
             add(airdrop, {sources: [airdrop], label: 'tile airdrop'});
+
+        const screenshot = roleActors.get('screenshot');
+        if (screenshot)
+            add(screenshot, {sources: [screenshot], label: 'tile screenshot'});
 
         const edit = roleActors.get('edit');
         if (edit)
@@ -2118,7 +2201,7 @@ export default class MacOSControlCenterExtension extends Extension {
     _applyMediaCard(grid, layout, menu) {
         const card = new St.BoxLayout({
             style_class: 'macos-cc-media',
-            orientation: Clutter.Orientation.HORIZONTAL,
+            orientation: Clutter.Orientation.VERTICAL,
             x_expand: true,
             y_expand: true,
             reactive: false,
@@ -2162,7 +2245,7 @@ export default class MacOSControlCenterExtension extends Extension {
             x_expand: false,
             y_expand: false,
             x_align: Clutter.ActorAlign.START,
-            y_align: Clutter.ActorAlign.CENTER,
+            y_align: Clutter.ActorAlign.START,
         });
         card.add_child(art);
         this._mediaArt = art;
@@ -2171,24 +2254,24 @@ export default class MacOSControlCenterExtension extends Extension {
             style_class: 'macos-cc-media-info',
             orientation: Clutter.Orientation.VERTICAL,
             x_expand: true,
-            y_expand: false,
-            y_align: Clutter.ActorAlign.CENTER,
+            y_expand: true,
+            y_align: Clutter.ActorAlign.END,
         });
         card.add_child(info);
 
         this._mediaTitleLine = this._createMediaLine(
-            info, 'macos-cc-media-title', 19);
+            info, 'macos-cc-media-title', 18);
         this._mediaArtistLine = this._createMediaLine(
-            info, 'macos-cc-media-artist', 17);
+            info, 'macos-cc-media-artist', 16);
         this._mediaArtistLine.clip.visible = false;
 
         const controls = new St.BoxLayout({
             style_class: 'macos-cc-media-ctrl',
             orientation: Clutter.Orientation.HORIZONTAL,
-            x_expand: false,
+            x_expand: true,
             y_expand: false,
-            x_align: Clutter.ActorAlign.START,
-            y_align: Clutter.ActorAlign.START,
+            x_align: Clutter.ActorAlign.FILL,
+            y_align: Clutter.ActorAlign.CENTER,
         });
         info.add_child(controls);
 
@@ -2210,10 +2293,10 @@ export default class MacOSControlCenterExtension extends Extension {
                 reactive: false,
                 can_focus: false,
                 accessible_name: accessibleName,
-                x_expand: false,
+                x_expand: true,
                 y_expand: false,
-                width: 34,
-                height: 34,
+                width: 30,
+                height: 30,
                 x_align: Clutter.ActorAlign.CENTER,
                 y_align: Clutter.ActorAlign.CENTER,
                 child: icon,
@@ -2914,7 +2997,8 @@ export default class MacOSControlCenterExtension extends Extension {
 
         const ringRoles = new Map();
         for (const [role, actor] of roleActors) {
-            if (role in TOGGLE_PRESENTATION || role === 'airdrop')
+            if (role in TOGGLE_PRESENTATION || role === 'airdrop' ||
+                role === 'screenshot')
                 ringRoles.set(role, actor);
         }
 

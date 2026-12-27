@@ -15,10 +15,10 @@ idempoten, tanpa sudo, dan bisa di-rollback.
 | `user-theme@gnome-shell-extensions.gcampax.github.com` 50.4 | EGO pk 75092 (SHA-256 diverifikasi saat unduh) | `~/.local/share/gnome-shell/extensions/user-theme@gnome-shell-extensions.gcampax.github.com` |
 | dconf profile | `config/dconf-profile.json` | `enabled-extensions` (di-*merge*), `user-theme/name`, `color-scheme`, `accent-color`, `gtk-theme`, `wm/theme`, 4 key radius/style `blur-my-shell/popup` |
 
-Hasil akhir: Quick Settings muncul sebagai grid 4×5 — kartu media MPRIS, Wi-Fi, Bluetooth,
-AirDrop (LocalSend), Airplane, Dark Style, Night Light, Focus, slider Brightness/Sound,
-pill Edit Controls, footer screenshot/settings/lock/power — dengan latar blur dan sudut
-membulat.
+Hasil akhir meniru Control Center **macOS 26 (Tahoe)**: grid 4×4 berisi pil kaca
+Wi-Fi/Bluetooth/AirDrop, kartu media MPRIS vertikal 2×2, tile bulat Airplane/Night
+Light/Dark Style/Screenshot, pil Focus, lalu kartu kapsul Display dan Sound (track putih
+tanpa knob), baris bulat Settings/Lock/Power, dan pill Edit Controls.
 
 ## Pemakaian
 
